@@ -7,21 +7,29 @@ var PagePFD1 = {
 	showFrame: 0,
 	needGroup: 1,
 	svg: {
-		file: "Nasal/displays/PFD1.svg",
-		font: DISPLAY_SVG_FONT_FILE,
+		file: "Nasal/displays/pages/BlockE/PagePFD1.svg",
 		keys: [
 			"altimeterPressure", "airspeed", "altitude-1k", "altitude",
 			"taltitude-1k", "taltitude", "asi", "roll_pointer", "gravity",
 			"hdg", "mach", "tmach", "ladder", "ground", "horizon", "tspeed",
-			"fpm-indicator", "gforce", "speed", "hsi-hdg", "hsi-crs",
-			"target-hdg", "target-crs",
+			"fpm-indicator", "gforce", "speed",
 		],
 		clipFrame: canvas.Element.PARENT,
 	},
 	new: func {
 		me.instance = {parents:[PagePFD1]};
 		me.instance.group = nil;
+		me.instance.pageLayer = DISPLAY_LAYERS.pfdHsi;
+		me.instance.layers = [me.instance.pageLayer];
 		return me.instance;
+	},
+	selectPageLayer: func (layerName) {
+		var nextLayers = layerName == nil ? [] : [layerName];
+		if (me.device.system.setLayers(me, nextLayers)) me.pageLayer = layerName;
+	},
+	getPageLayer: func {
+		if (me.pageLayer == nil) return nil;
+		return me.device.system.fetchLayer(me.pageLayer);
 	},
 	setup: func {
 		printDebug(me.name," on ",me.device.name," is being setup");
@@ -36,15 +44,6 @@ var PagePFD1 = {
                 return mach;
             }
 
-			# HSI
-			me["hsi-hdg"].set("font", DISPLAY_FONT_FILE);
-			me["hsi-crs"].set("font", DISPLAY_FONT_FILE);
-			me["target-hdg"].set("font", DISPLAY_FONT_FILE);
-			me["target-crs"].set("font", DISPLAY_FONT_FILE);
-
-
-
-
             # Enable text updates (updateText is more efficient than setText, but needs initialization)
             me["altimeterPressure"].enableUpdate();
             me["airspeed"].enableUpdate();
@@ -57,8 +56,6 @@ var PagePFD1 = {
             me["mach"].enableUpdate();
             me["tmach"].enableUpdate();
             me["tspeed"].enableUpdate();
-			me["target-hdg"].enableUpdate();
-			me["target-crs"].enableUpdate();
 	},
 	enter: func {
 		printDebug("Enter ",me.name~" on ",me.device.name);
@@ -67,11 +64,21 @@ var PagePFD1 = {
 			me.isNew = 0;
 		}
 		me.device.resetControls();
+		me.device.controls["OSB3"].setControlText("HSI", 1, 0, 1, 0);
 		me.device.controls["OSB18"].setControlText("MENU");
 
 	},
 	controlAction: func (controlName) {
 		printDebug(me.name,": ",controlName," activated on ",me.device.name);
+		# PagePFD1 owns its OSBs. Format-specific actions branch on me.pageLayer
+		# and call methods on me.getPageLayer(); layers do not receive OSBs directly.
+		if (controlName == "OSB3") {
+			if (me.pageLayer == DISPLAY_LAYERS.pfdHsi) {
+				me.selectPageLayer(nil);
+			} else {
+				me.selectPageLayer(DISPLAY_LAYERS.pfdHsi);
+			}
+		}
 	},
 	update: func (noti = nil) {
 	    me["altimeterPressure"].updateText(sprintf("%.2f", noti.getproper("inhg")));
@@ -105,8 +112,6 @@ var PagePFD1 = {
             me["gforce"].setTranslation(0, (noti.getproper("Nz")-1)*29);
             me["speed"].setTranslation(0, (noti.getproper("ias")-50)/20*28);
 
-	    # HSI
-	    # me["target-hdg"].updateText(sprintf("%03d", noti.getproper("APHeadingBug")));
 	},
 	exit: func {
 		printDebug("Exit ",me.name~" on ",me.device.name);

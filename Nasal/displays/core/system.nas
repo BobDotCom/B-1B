@@ -23,6 +23,11 @@ var DisplaySystem = {
 				}
 			}
 		}
+		if (me["layers"] != nil) {
+			foreach (var layerName; keys(me.layers)) {
+				me.destroyLayer(layerName);
+			}
+		}
 		me.pages = {};
 		me.layers = {};
 		me.currPage = nil;
@@ -68,9 +73,15 @@ var DisplaySystem = {
 	},
 
 	initLayer: func (layerName) {
+		if (me.layers[layerName] != nil) return me.layers[layerName];
+		if (DisplayPageRegistry.get(layerName) == nil) {
+			print(me.device.name, " layer not found: ", layerName);
+			return nil;
+		}
 		me.tempLayerInstance = DisplayPageRegistry.get(layerName).new();
 		me.device.initLayer(me.tempLayerInstance);
 		me.layers[me.tempLayerInstance.name] = me.tempLayerInstance;
+		return me.tempLayerInstance;
 	},
 
 	initPages: func () {
@@ -81,51 +92,110 @@ var DisplaySystem = {
 
 		
 
-#		me.device.doubleTimerRunning = nil;
 		me.device.controlAction = func (type, controlName, propvalue) {
 			me.tempLink = me.system.currPage.links[controlName];
 			me.system.currPage.controlAction(controlName);
-			if (me.tempLink != nil) {
-#				if (me.doubleTimerRunning == nil) {
-#					settimer(func me.controlActionDouble(), 0.25);
-#					me.doubleTimerRunning = me.tempLink;
-#					printDebug("Timer starting: ",me.doubleTimerRunning);
-#				} elsif (me.doubleTimerRunning == me.tempLink) {
-#					me.doubleTimerRunning = nil;
-#					me.system.osbSelect = [me.tempLink, me.system.currPage];
-#					me.system.selectPage(DISPLAY_PAGES.osb);
-#					printDebug("Doubleclick special");
-#				} else {
-#					me.doubleTimerRunning = nil;
-					me.system.selectPage(me.tempLink);
-#					printDebug("Timer interupted. Going to ",me.tempLink);
-#				}
-			}
+			if (me.tempLink != nil) me.system.selectPage(me.tempLink);
 		};
-
-#		me.device.controlActionDouble = func {
-#			printDebug("Timer ran: ",me.doubleTimerRunning);
-#			if (me.doubleTimerRunning != nil) {
-#				me.system.selectPage(me.doubleTimerRunning);
-#				me.doubleTimerRunning = nil;
-#			}
-#		};
 
 		append(me.device.listeners, setlistener(DISPLAY_RUNTIME_PROPERTY_PATHS.pageSelector, func(node) {
             forcePages(node.getValue(), me);
         },0,0));
 	},
 
-	fetchLayer: func (layerName) {
-		if (me.layers[layerName] == nil) {
-			print("\n",me.device.name,": no such layer ",layerName);
-			print("Available layers: ");
-			foreach(var layer; keys(me.layers)) {
-				print(layer);
-			}
-			print();
+	layerListContains: func (layerNames, layerName) {
+		if (layerNames == nil) return 0;
+		foreach (var candidate; layerNames) {
+			if (candidate == layerName) return 1;
 		}
+		return 0;
+	},
+
+	fetchLayer: func (layerName) {
+		if (me.layers[layerName] == nil) return me.initLayer(layerName);
 		return me.layers[layerName];
+	},
+
+	showLayer: func (layerName) {
+		var layer = me.fetchLayer(layerName);
+		if (layer == nil) return;
+		layer.group.show();
+		if (layer["enter"] != nil) {
+			call(func layer.enter(), [], nil, nil, var err = []);
+			if (size(err)) print(err[0]);
+		}
+	},
+
+	hideLayer: func (layerName) {
+		var layer = me.layers[layerName];
+		if (layer == nil) return;
+		if (layer["exit"] != nil) {
+			call(func layer.exit(), [], nil, nil, var err = []);
+			if (size(err)) print(err[0]);
+		}
+		layer.group.hide();
+	},
+
+	destroyLayer: func (layerName) {
+		var layer = me.layers[layerName];
+		if (layer == nil) return;
+
+		me.hideLayer(layerName);
+		if (layer["loopTimer"] != nil) {
+			call(func layer.loopTimer.stop(), [], nil, nil, var timerErr = []);
+			if (size(timerErr)) print(timerErr[0]);
+			layer.loopTimer = nil;
+		}
+		if (layer["listeners"] != nil) {
+			foreach (var listener; layer.listeners) {
+				call(func removelistener(listener), [], nil, nil, var listenerErr = []);
+				if (size(listenerErr)) print(listenerErr[0]);
+			}
+			layer.listeners = [];
+		}
+		if (layer["del"] != nil) {
+			call(func layer.del(), [], nil, nil, var delErr = []);
+			if (size(delErr)) print(delErr[0]);
+		}
+		if (layer["group"] != nil) {
+			call(func layer.group.del(), [], nil, nil, var groupErr = []);
+			if (size(groupErr)) print(groupErr[0]);
+			layer.group = nil;
+		}
+		layer.device = nil;
+		delete(me.layers, layerName);
+	},
+
+	setLayers: func (page, layerNames) {
+		if (layerNames == nil) layerNames = [];
+		var nextLayers = [];
+		foreach (var layerName; layerNames) {
+			if (!me.layerListContains(DISPLAY_LAYER_IDS, layerName)) {
+				print(me.device.name, " invalid layer: ", layerName);
+				return 0;
+			}
+			if (!me.layerListContains(nextLayers, layerName)) append(nextLayers, layerName);
+		}
+
+		var previousLayers = page.layers;
+		if (previousLayers == nil) previousLayers = [];
+		var pageIsActive = me.currPage == page;
+
+		foreach (var layerName; previousLayers) {
+			if (me.layerListContains(nextLayers, layerName)) continue;
+			var usedByActivePage = !pageIsActive
+				and me.currPage != nil
+				and me.layerListContains(me.currPage.layers, layerName);
+			if (!usedByActivePage) me.destroyLayer(layerName);
+		}
+
+		page.layers = nextLayers;
+		if (pageIsActive) {
+			foreach (var layerName; nextLayers) {
+				if (!me.layerListContains(previousLayers, layerName)) me.showLayer(layerName);
+			}
+		}
+		return 1;
 	},
 
 	supportSOI: func {
@@ -135,7 +205,8 @@ var DisplaySystem = {
 	update: func (noti) {
 		me.currPage.update(noti);
 		foreach(var layer; me.currPage.layers) {
-			me.fetchLayer(layer).update(noti);
+			var layerInstance = me.fetchLayer(layer);
+			if (layerInstance != nil) layerInstance.update(noti);
 		}
 	},
 
@@ -146,7 +217,7 @@ var DisplaySystem = {
 			if(me.currPage.needGroup) me.currPage.group.hide();
 			me.currPage.exit();
 			foreach(var layer; me.currPage.layers) {
-				me.fetchLayer(layer).group.hide();
+				me.hideLayer(layer);
 			}
 		}
 		me.currPage = me.pages[pageName];
@@ -155,7 +226,7 @@ var DisplaySystem = {
 		me.device.setPageFrame(me.currPage.showFrame);
 		#me.currPage.update(nil);
 		foreach(var layer; me.currPage.layers) {
-			me.fetchLayer(layer).group.show();
+			me.showLayer(layer);
 		}
 	},
 };

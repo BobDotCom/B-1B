@@ -14,6 +14,7 @@ io.include("pages/Common/PageBlank.nas");
 if (DISPLAY_IS_BLOCK_E) {
 	io.include("pages/BlockE/PageTMenu.nas");
 	io.include("pages/BlockE/PageSMS1.nas");
+	io.include("pages/BlockE/layers/LayerPFDHSI.nas");
 	io.include("pages/BlockE/PagePFD1.nas");
 } else {
 	io.include("pages/BlockD/PageInit.nas");
@@ -88,6 +89,11 @@ var registerDisplayPages = func (module) {
 		var page = namespace[pageName];
 		if (page == nil) die("Display page is not defined: " ~ pageName);
 		DisplayPageRegistry.register(page);
+	}
+	foreach (var layerName; DISPLAY_LAYER_IDS) {
+		var layer = namespace[layerName];
+		if (layer == nil) die("Display layer is not defined: " ~ layerName);
+		DisplayPageRegistry.register(layer);
 	}
 };
 

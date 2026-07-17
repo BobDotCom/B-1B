@@ -8,7 +8,6 @@ var PageInit = {
 	needGroup: 1,
 	svg: {
 		file: "Nasal/displays/vsd_v2.svg",
-		font: DISPLAY_SVG_FONT_FILE,
 		keys: [
 			"pitch_ladder", "ils_group", "gs_group", "hdg_scale",
 			"speed", "hdg", "altitude", "ils_diamond", "gs_diamond",

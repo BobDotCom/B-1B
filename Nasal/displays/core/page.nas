@@ -30,9 +30,9 @@ var DisplayPageSupport = {
 		var svgFile = svgCfg["file"];
 		if (svgFile == nil) return;
 
-		var defaultFont = (svgCfg["font"] != nil) ? svgCfg["font"] : DISPLAY_FONT_FILE;
-		var fontMap = (svgCfg["fontMap"] != nil) ? svgCfg["fontMap"] : [];
-		var font_mapper = func (family, weight) {
+		var defaultFont = (svgCfg["font"] != nil) ? svgCfg["font"] : DISPLAY_SVG_DEFAULT_FONT_FILE;
+		var localFontMap = (svgCfg["fontMap"] != nil) ? svgCfg["fontMap"] : [];
+		var resolveFont = func (fontMap, family, weight) {
 			foreach (var entry; fontMap) {
 				if (entry == nil) continue;
 				var entryFile = entry["file"];
@@ -40,9 +40,20 @@ var DisplayPageSupport = {
 				var entryFamily = entry["family"];
 				var entryWeight = entry["weight"];
 				var familyOk = (entryFamily == nil) or (entryFamily == family);
+				# Accept quoted family names and CSS fallback lists passed by parsesvg.
+				if (!familyOk and family != nil and entryFamily != nil) {
+					familyOk = find(entryFamily, family) != -1;
+				}
 				var weightOk = (entryWeight == nil) or (entryWeight == weight);
 				if (familyOk and weightOk) return entryFile;
 			}
+			return nil;
+		};
+		var font_mapper = func (family, weight) {
+			# A page may override a global family without replacing the shared map.
+			var mappedFont = resolveFont(localFontMap, family, weight);
+			if (mappedFont == nil) mappedFont = resolveFont(DISPLAY_SVG_FONT_MAP, family, weight);
+			if (mappedFont != nil) return mappedFont;
 			return defaultFont;
 		};
 		canvas.parsesvg(page.group, svgFile, {"font-mapper": font_mapper});
@@ -89,7 +100,7 @@ var DisplayPageSupport = {
 	initLayer: func (layer) {
 		printDebug(me.name," init layer ",layer.name);
 		me.tempGrp = me.canvas.createGroup()
-						.set("z-index", zIndex.device.layer)
+						.set("z-index", layer["zIndex"] != nil ? layer.zIndex : zIndex.device.layer)
 						.set("font", DISPLAY_FONT_FILE)
 						.hide();
 		layer.group = me.tempGrp;

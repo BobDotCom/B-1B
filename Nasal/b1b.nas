@@ -28,7 +28,7 @@ var SubSystem_Main = {
             pitch:                "systems/computers/gss_switch/pitch_output",
             roll:                 "systems/computers/gss_switch/roll_output",
             targetMach:           "autopilot/settings/target-mach",
-            # APHeadingBug:         "autopilot/settings/heading-bug-deg",
+            apHdgBug:         "autopilot/settings/heading-bug-deg",
             targetSpeed:          "autopilot/settings/target-speed-kt",
             targetAltitude:       "autopilot/settings/target-altitude-ft",
             vFpm:                 "/systems/computers/adc_switch/vertical_speed_fpm_output",

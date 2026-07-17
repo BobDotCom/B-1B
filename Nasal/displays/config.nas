@@ -93,7 +93,7 @@ var margin = {
 		fillHeight: 1,
 		outline: 1,
 		# The tactical format frame is inset; SOI is a separate outer cue.
-		frame: 37,
+		frame: 38,
 		soi: 8,
 	},
 	fcr: {
@@ -215,12 +215,14 @@ var font = {
 
 var zIndex = {
 	device: {
-		# Above page artwork (5), below OSB/control labels (100).
+		# Ordinary layers extend page artwork and remain below masks and controls.
+		page: 5,
+		layer: 6,
 		frameFill: 50,
 		osb: 100,
-		page: 5,
+		# Opt-in depth for legacy layers that replace OSB labels with arrows/cues.
+		layerOsb: 200,
 		pullUp: 20000,
-		layer: 200,
 	},
 	deviceObs: {
 		text: 10,
@@ -383,7 +385,16 @@ var hdgText = func(x) {
 }
 
 var DISPLAY_FONT_FILE = "HornetDisplay-Bold.ttf";
-var DISPLAY_SVG_FONT_FILE = "DULarge.ttf";
+var DISPLAY_SVG_DEFAULT_FONT_FILE = "DULarge.ttf";
+var DISPLAY_SVG_FONT_MAP = [
+	{ family: "Gordon URW", file: "GordonURW-Med.ttf" },
+	{ family: "DULarge", file: "DULarge.ttf" },
+	{ family: "Hornet Display", file: "HornetDisplay-Bold.ttf" },
+	# No Myriad font is shipped with the aircraft; retain the previous SVG fallback.
+	{ family: "MyriadPro-Regular, Myriad Pro", file: "DULarge.ttf" },
+	{ family: "MyriadPro-Regular", file: "DULarge.ttf" },
+	{ family: "Myriad Pro", file: "DULarge.ttf" },
+];
 var DISPLAY_DEVICE_PROPERTY_PATHS = {};
 
 var displayWidth = DISPLAY_IS_BLOCK_E ? 768 : 1024;
@@ -402,6 +413,10 @@ var DISPLAY_PAGES = {
 	menu: "PageTMenu",
 	sms: "PageSMS1",
 	pfd: "PagePFD1",
+};
+
+var DISPLAY_LAYERS = {
+	pfdHsi: "LayerPFDHSI",
 };
 
 # Legacy OSB-assignment targets retained from the original code. These pages
@@ -423,6 +438,10 @@ var DISPLAY_PAGE_IDS = DISPLAY_IS_BLOCK_E
 var DISPLAY_INITIAL_PAGE_IDS = DISPLAY_IS_BLOCK_E
 	? [DISPLAY_PAGES.menu, DISPLAY_PAGES.pfd, DISPLAY_PAGES.sms, DISPLAY_PAGES.blank]
 	: [DISPLAY_PAGES.blank, DISPLAY_PAGES.init];
+
+var DISPLAY_LAYER_IDS = DISPLAY_IS_BLOCK_E
+	? [DISPLAY_LAYERS.pfdHsi]
+	: [];
 
 var DISPLAY_PAGE_SELECTOR = DISPLAY_IS_BLOCK_E
 	? { off: DISPLAY_PAGES.blank, on: DISPLAY_PAGES.pfd }
