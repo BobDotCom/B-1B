@@ -1073,3 +1073,20 @@ var sendThrottletoMP = func {
 }
 var throttle_loop = maketimer(0.1, sendThrottletoMP);
 throttle_loop.start();
+
+var radio_switch = func() {
+var switch = getprop("controls/switches/mic-channel");
+var button = getprop("controls/radios/comm-ptt");
+
+   if ((switch == 2) and (button == 1)) {
+    setprop("instrumentation/comm[0]/ptt", 1);
+     } elsif ((switch == 3) and (button == 1)) { 
+    setprop("instrumentation/comm[1]/ptt", 1);
+     } elsif ((switch == 4) and (button == 1)) { 
+    setprop("instrumentation/comm[2]/ptt", 1);
+     } else {
+   setprop("instrumentation/comm[0]/ptt", 0);
+   setprop("instrumentation/comm[1]/ptt", 0);
+   setprop("instrumentation/comm[2]/ptt", 0);
+}
+}

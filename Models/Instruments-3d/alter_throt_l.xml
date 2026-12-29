@@ -13,18 +13,18 @@ maggse
 <animation>
 	<type>translate</type>
 	<object-name>UHF-1</object-name>
-	<property>instrumentation/comm/serviceable</property>  
-        <factor>0.002</factor>
+	<property>instrumentation/comm[0]/power-btn</property>  
+        <factor>0.004</factor>
 	<axis>
 		<x>1.0</x>
 		<y>0.0</y>
 		<z>0.0</z>
 	</axis>
 	<center>
-		<x-m>0.01248</x-m>
-		<y-m>0.24315</y-m>
-		<z-m>-0.09723</z-m>
-	</center>
+		<x-m>0.006803</x-m>
+		<y-m>0.241961</y-m>
+		<z-m>0.029066</z-m>
+	</center> 
 </animation> 
 <animation>
 	<type>pick</type>
@@ -33,7 +33,7 @@ maggse
                <button>1</button>
 		<binding>
 			<command>property-toggle</command>
-			<property>instrumentation/comm/serviceable</property> 
+			<property>instrumentation/comm[0]/power-btn</property> 
 		</binding>
 	</action>
 </animation>
@@ -41,7 +41,7 @@ maggse
 <animation>
 	<type>knob</type>
 	<object-name>UHF-1</object-name>
-	<property>instrumentation/comm/volume</property> 
+	<property>instrumentation/comm[0]/volume</property> 
 	<interpolation>
 		<entry>
 			<ind>0.0</ind>
@@ -58,14 +58,20 @@ maggse
 		<z>0.0</z>
 	</axis>
 	<center>
-		<x-m>0.01248</x-m>
-		<y-m>0.24315</y-m>
-		<z-m>-0.09723</z-m>
-	</center>      
+		<x-m>0.006803</x-m>
+		<y-m>0.241961</y-m>
+		<z-m>0.029066</z-m>
+	</center>     
 	<action>
 		<binding>
+                 <condition> 
+                  <equals> 
+                   <property>instrumentation/comm[0]/power-btn</property>
+                   <value>1</value>
+                  </equals>
+                 </condition>
 			<command>property-adjust</command>
-			<property>instrumentation/comm/volume</property>
+			<property>instrumentation/comm[0]/volume</property>
                         <factor>0.1</factor>
                         <min>0</min> 
                         <max>1</max> 
@@ -79,18 +85,18 @@ maggse
 <animation>
 	<type>translate</type>
 	<object-name>UHF-2</object-name>
-	<property>instrumentation/comm[1]/serviceable</property>  
-        <factor>0.002</factor>
+	<property>instrumentation/comm[1]/power-btn</property>  
+        <factor>0.004</factor>
 	<axis>
 		<x>1.0</x>
 		<y>0.0</y>
 		<z>0.0</z>
 	</axis>
 	<center>
-		<x-m>0.0095</x-m>
-		<y-m>0.2648</y-m>
-		<z-m>-0.0972</z-m>
-	</center>
+		<x-m>0.008498</x-m>
+		<y-m>0.264821</y-m>
+		<z-m>0.029088</z-m>
+	</center> 
 </animation> 
 <animation>
 	<type>pick</type>
@@ -99,7 +105,7 @@ maggse
                <button>1</button>
 		<binding>
 			<command>property-toggle</command>
-			<property>instrumentation/comm[1]/serviceable</property> 
+			<property>instrumentation/comm[1]/power-btn</property> 
 		</binding>
 	</action>
 </animation>
@@ -124,14 +130,92 @@ maggse
 		<z>0.0</z>
 	</axis>
 	<center>
-		<x-m>0.0095</x-m>
-		<y-m>0.2648</y-m>
-		<z-m>-0.0972</z-m>
-	</center>      
+		<x-m>0.008498</x-m>
+		<y-m>0.264821</y-m>
+		<z-m>0.029088</z-m>
+	</center>   
 	<action>
 		<binding>
+                 <condition> 
+                  <equals> 
+                   <property>instrumentation/comm[1]/power-btn</property>
+                   <value>1</value>
+                  </equals>
+                 </condition>					
 			<command>property-adjust</command>
 			<property>instrumentation/comm[1]/volume</property>
+                        <factor>0.1</factor>
+                        <min>0</min> 
+                        <max>1</max> 
+                        <wrap>false</wrap>
+		</binding>
+	</action>
+</animation>
+
+<!-- HF-1 --> 
+
+<animation>
+	<type>translate</type>
+	<object-name>HF</object-name>
+	<property>instrumentation/comm[2]/power-btn</property>  
+        <factor>0.004</factor>
+	<axis>
+		<x>1.0</x>
+		<y>0.0</y>
+		<z>0.0</z>
+	</axis>
+	<center>
+		<x-m>0.007991</x-m>
+		<y-m>0.29</y-m>
+		<z-m>0.02907</z-m>
+	</center> 
+</animation> 
+<animation>
+	<type>pick</type>
+	<object-name>HF</object-name>      
+	<action>
+               <button>1</button>
+		<binding>
+			<command>property-toggle</command>
+			<property>instrumentation/comm[2]/power-btn</property> 
+		</binding>
+	</action>
+</animation>
+
+<animation>
+	<type>knob</type>
+	<object-name>HF</object-name>
+	<property>instrumentation/comm[2]/volume</property> 
+	<interpolation>
+		<entry>
+			<ind>0.0</ind>
+			<dep>0.0</dep>
+		</entry>
+		<entry>
+			<ind>1.0</ind>
+			<dep>360.0</dep>
+		</entry>
+	</interpolation> 
+	<axis>
+		<x>-1.0</x>
+		<y>0.0</y>
+		<z>0.0</z>
+	</axis>
+	<center>
+		<x-m>0.007991</x-m>
+		<y-m>0.29</y-m>
+		<z-m>0.02907</z-m>
+	</center>    
+	<action>
+		<binding>
+                 <condition> 
+                  <equals> 
+                   <property>instrumentation/comm[2]/power-btn</property>
+                   <value>1</value>
+                  </equals>
+                 </condition>					
+			<command>property-adjust</command>
+			<property>instrumentation/comm[2]/volume</property>
                         <factor>0.1</factor>
                         <min>0</min> 
                         <max>1</max> 
@@ -146,16 +230,16 @@ maggse
 	<type>translate</type>
 	<object-name>ILSTT</object-name>
 	<property>instrumentation/nav/volume_operable</property>  
-        <factor>0.005</factor>
+        <factor>0.004</factor>
 	<axis>
 		<x>1.0</x>
 		<y>0.0</y>
 		<z>0.0</z>
 	</axis>
 	<center>
-		<x-m>0.0095</x-m>
-		<y-m>0.2428</y-m>
-		<z-m>-0.1221</z-m>
+		<x-m>0.008119</x-m>
+		<y-m>0.241633</y-m>
+		<z-m>0.003908</z-m>
 	</center>
 </animation> 
 <animation>
@@ -190,9 +274,9 @@ maggse
 		<z>0.0</z>
 	</axis>
 	<center>
-		<x-m>0.0095</x-m>
-		<y-m>0.2428</y-m>
-		<z-m>-0.1221</z-m>
+		<x-m>0.008119</x-m>
+		<y-m>0.241633</y-m>
+		<z-m>0.003908</z-m>
 	</center>      
 	<action>
 		<binding>
@@ -205,6 +289,82 @@ maggse
 			<command>property-adjust</command>
 			<property>instrumentation/nav/volume</property>
                         <factor>0.1</factor>
+                        <min>0</min> 
+                        <max>1</max> 
+                        <wrap>false</wrap>
+		</binding>
+	</action>
+</animation>
+
+<animation>
+	<type>knob</type>
+	<object-name>Mic-channel-select</object-name>
+	<property>controls/switches/mic-channel</property> 
+	<interpolation>
+		<entry>
+			<ind>0.0</ind>
+			<dep>0.0</dep>
+		</entry>
+		<entry>
+			<ind>5.0</ind>
+			<dep>200.0</dep>
+		</entry>
+	</interpolation> 
+	<axis>
+		<x>-1.0</x>
+		<y>0.0</y>
+		<z>0.0</z>
+	</axis>
+	<center>
+		<x-m>0.01245</x-m>
+		<y-m>0.2655</y-m>
+		<z-m>-0.04046</z-m>
+	</center>    
+	<action>
+		<binding>					
+			<command>property-adjust</command>
+			<property>controls/switches/mic-channel</property>
+                        <factor>1</factor>
+                        <min>0</min> 
+                        <max>5</max> 
+                        <wrap>false</wrap>
+		</binding>
+		<binding>					
+			<command>nasal</command>
+			<script>b1b.radio_switch()</script>
+		</binding>
+	</action>
+</animation>
+
+<animation>
+	<type>knob</type>
+	<object-name>ejn_mode_switch</object-name>
+	<property>controls/switches/ejn_mode_switch</property> 
+	<interpolation>
+		<entry>
+			<ind>0.0</ind>
+			<dep>0.0</dep>
+		</entry>
+		<entry>
+			<ind>1.0</ind>
+			<dep>90.0</dep>
+		</entry>
+	</interpolation> 
+	<axis>
+		<x>-1.0</x>
+		<y>0.0</y>
+		<z>0.0</z>
+	</axis>
+	<center>
+		<x-m>0.01197</x-m>
+		<y-m>0.1667</y-m>
+		<z-m>0.000447</z-m>
+	</center>      
+	<action>
+		<binding>
+			<command>property-adjust</command>
+			<property>controls/switches/ejn_mode_switch</property>
+                        <factor>1</factor>
                         <min>0</min> 
                         <max>1</max> 
                         <wrap>false</wrap>
@@ -232,9 +392,9 @@ maggse
 		<z>0.0</z>
 	</axis>
 	<center>
-            <x-m>0.01628</x-m>
-            <y-m>0.29027</y-m>
-            <z-m>-0.04555</z-m>
+            <x-m>0.012363</x-m>
+            <y-m>0.289472</y-m>
+            <z-m>-0.165938</z-m>
 	</center>
 </animation> 
 
@@ -275,9 +435,9 @@ maggse
 		<z>0.0</z>
 	</axis>
 	<center>
-            <x-m>0.013063</x-m>
-            <y-m>0.2333</y-m>
-            <z-m>-0.044903</z-m>
+            <x-m>0.012942</x-m>
+            <y-m>0.232976</y-m>
+            <z-m>-0.166603</z-m>
 	</center>
 </animation>
 
@@ -326,7 +486,7 @@ maggse
 
 <animation>
 	<type>knob</type>
-	<object-name>Stby-Pitch</object-name>
+	<object-name>Stby_pitch</object-name>
 	<property>controls/flight/elevator-trim</property>
         <factor>30</factor>
 	<axis>
@@ -335,32 +495,26 @@ maggse
 		<z>0.0</z>
 	</axis>
 	<center>
-            <x-m>0.003</x-m>
-            <y-m>0.2417</y-m>
-            <z-m>0.13796</z-m>
+            <x-m>-0.004519</x-m>
+            <y-m>0.244877</y-m>
+            <z-m>0.074673</z-m>
 	</center>
+	<action>
+		<binding>
+			<command>property-adjust</command>
+			<property>controls/flight/elevator-trim</property>  
+                        <min>-1</min> 
+                        <max>1</max>			
+		</binding>
+	</action>
+	<release> 
+		<binding>
+			<command>property-assign</command>
+			<property>controls/flight/elevator-trim</property> 
+                        <value>0</value> 
+		</binding>
+	</release>
 </animation>
-
-  <animation>
-    <type>pick</type>
-    <object-name>Stby-Pitch</object-name>
-    <action>
-      <name>DOWN Button</name>
-      <button>0</button>
-      <binding>
-        <command>property-adjust</command>
-        <property>controls/flight/elevator-trim</property>
-        <value>1</value>
-      </binding>
-      <mod-up>
-        <binding>
-          <command>property-adjust</command>
-          <property>controls/flight/elevator-trim</property>
-          <value>0</value>
-        </binding>
-      </mod-up>
-    </action>
-  </animation>
 
  <animation>
 	<type>material</type>
@@ -413,49 +567,6 @@ maggse
 		 <blue>0.9</blue>
 		 <factor-prop>controls/lighting/side_panel-norm</factor-prop>
 	</emission>
-</animation>
-
-<!-- Label Text -->
-
-<text>
-	<name>LabelText</name>
-	<type type="string">literal</type>
-		<text type="string">Alt_Throt_L</text>
-	<draw-text type="bool">true</draw-text>
-	<font>Helvetica.txf</font>
-		<character-size type="double">0.012</character-size>
-		<character-aspect-ratio type="double">1.0</character-aspect-ratio>
-	<axis-alignment>yz-plane</axis-alignment>
-	<max-height>0.2</max-height>
-	<max-width>0.07</max-width>
-	<font-resolution>
-		<width type="int">32</width>
-		<height type="int">32</height>
-	</font-resolution>
-	<alignment>center-center</alignment>
-	<offsets>
-		<x-m> 0.04</x-m>
-		<y-m> 0.0 </y-m>
-		<z-m> 0.0 </z-m>
-	</offsets>
-</text>
-
-<animation>
-	<type>material</type>
-		<object-name>LabelText</object-name>
-	<emission>
-		<red>1.0</red>
-		<green>0.8</green>
-		<blue>0.0</blue>
-	</emission>
-</animation>
-
-<animation>
-	<type>select</type>
-		<object-name>LabelText</object-name>
-	<condition>
-		<property>/sim/panel-hotspots</property>
-	</condition>
 </animation>
 
 </PropertyList>

@@ -129,7 +129,7 @@ if you contacted me before making any changes to this software.
   <animation>
     <type>rotate</type>
     <object-name>sphere</object-name>
-    <property>instrumentation/attitude-indicator/indicated-pitch-deg</property>
+    <property>instrumentation/Backup-attitude-indicator/indicated-pitch-deg</property>
     <center>
       <x-m>0.00059</x-m>
       <y-m>0.00176</y-m>
@@ -140,7 +140,7 @@ if you contacted me before making any changes to this software.
   <animation>
     <type>rotate</type>
     <object-name>bank-index</object-name>
-    <property>instrumentation/attitude-indicator/indicated-roll-deg</property>
+    <property>instrumentation/Backup-attitude-indicator/indicated-roll-deg</property>
     <center>
       <x-m> 0.0</x-m>
       <y-m> 0.0</y-m>
@@ -257,7 +257,7 @@ if you contacted me before making any changes to this software.
 	<animation>
 		<type>translate</type>
 		<object-name>reticl</object-name>
-		<property>instrumentation/attitude-indicator/horizon-offset-deg</property>
+		<property>instrumentation/Backup-attitude-indicator/horizon-offset-deg</property>
 		<factor>0.001</factor>
 		<axis>
 		  <x>0</x>
@@ -269,7 +269,7 @@ if you contacted me before making any changes to this software.
 	<animation>
 		<type>rotate</type>
 		<object-name>adi-knob</object-name>
-		<property>instrumentation/attitude-indicator/horizon-offset-deg</property>
+		<property>instrumentation/Backup-attitude-indicator/horizon-offset-deg</property>
 		<factor>25</factor>
 		<center>
 		  <x-m> 0.03173</x-m>
@@ -293,7 +293,7 @@ if you contacted me before making any changes to this software.
 		    <repeatable>false</repeatable>
 		    <binding>
 		      <command>property-assign</command>
-		      <property>instrumentation/attitude-indicator/horizon-offset-deg</property>
+		      <property>instrumentation/Backup-attitude-indicator/horizon-offset-deg</property>
 		      <value>0</value>
 		    </binding>
 		  </action>
@@ -303,7 +303,7 @@ if you contacted me before making any changes to this software.
 		    <repeatable>true</repeatable>
 		    <binding>
 		      <command>property-adjust</command>
-		      <property>instrumentation/attitude-indicator/horizon-offset-deg</property>
+		      <property>instrumentation/Backup-attitude-indicator/horizon-offset-deg</property>
 		      <step>-0.1</step>
 		      <min>-5</min>
 		      <max>5</max>
@@ -316,7 +316,7 @@ if you contacted me before making any changes to this software.
 		    <repeatable>true</repeatable>
 		    <binding>
 		      <command>property-adjust</command>
-		      <property>instrumentation/attitude-indicator/horizon-offset-deg</property>
+		      <property>instrumentation/Backup-attitude-indicator/horizon-offset-deg</property>
 		      <step>0.1</step>
 		      <min>-5</min>
 		      <max>5</max>
@@ -329,7 +329,7 @@ if you contacted me before making any changes to this software.
 		<animation>
 		<type>translate</type>
 		<object-name>ai-dir</object-name>
-		<property>instrumentation/attitude-indicator/dir-offset-deg</property>
+		<property>instrumentation/Backup-attitude-indicator/dir-offset-deg</property>
 		<factor>0.001</factor>
 		<axis>
 		  <x>0</x>
@@ -341,7 +341,7 @@ if you contacted me before making any changes to this software.
 	<animation>
 		<type>rotate</type>
 		<object-name>dir-knob</object-name>
-		<property>instrumentation/attitude-indicator/dir-offset-deg</property>
+		<property>instrumentation/Backup-attitude-indicator/dir-offset-deg</property>
 		<factor>25</factor>
 		<center>
 		  <x-m> 0.03173</x-m>
@@ -365,7 +365,7 @@ if you contacted me before making any changes to this software.
 		    <repeatable>true</repeatable>
 		    <binding>
 		      <command>property-assign</command>
-		      <property>instrumentation/attitude-indicator/dir-offset-deg</property>
+		      <property>instrumentation/Backup-attitude-indicator/dir-offset-deg</property>
 		      <value>0</value>
 		    </binding>
 		  </action>
@@ -375,7 +375,7 @@ if you contacted me before making any changes to this software.
 		    <repeatable>true</repeatable>
 		    <binding>
 		      <command>property-adjust</command>
-		      <property>instrumentation/attitude-indicator/dir-offset-deg</property>
+		      <property>instrumentation/Backup-attitude-indicator/dir-offset-deg</property>
 		      <step>-0.1</step>
 		      <min>-5</min>
 		      <max>5</max>
@@ -388,7 +388,7 @@ if you contacted me before making any changes to this software.
 		    <repeatable>true</repeatable>
 		    <binding>
 		      <command>property-adjust</command>
-		      <property>instrumentation/attitude-indicator/dir-offset-deg</property>
+		      <property>instrumentation/Backup-attitude-indicator/dir-offset-deg</property>
 		      <step>0.1</step>
 		      <min>-5</min>
 		      <max>5</max>

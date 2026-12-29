@@ -834,6 +834,7 @@ B-1B set file.
 
         <switches>
             <annunciators-norm type="double">1</annunciators-norm>
+            <mic-channel type="double">0</mic-channel>
             <HDG-select-switch type="int">0</HDG-select-switch>
             <ADC-select-switch type="int">0</ADC-select-switch>
             <engines>
@@ -1089,17 +1090,29 @@ B-1B set file.
 				</mod-up>
             </key>
 
-            <key n="84">
-                <name>T</name>
-                <desc>Autotrim cancel</desc>
-                <binding>
-                    <command>nasal</command>
-                    <script>
-                        setprop("controls/flight/elevator-trim",0);
-                        setprop("controls/flight/aileron-trim",0);
-                        setprop("controls/flight/rudder-trim",0);
-                    </script>
-                </binding>
+            <key n="32">
+				<name>Space</name>
+				<desc>PTT</desc>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/radios/comm-ptt</property>
+					<value type="int">1</value>
+				</binding>
+				<binding>
+					<command>nasal</command>
+					<script>b1b.radio_switch()</script>
+				</binding>
+				<mod-up>
+					<binding>
+						<command>property-assign</command>
+						<property>controls/radios/comm-ptt</property>
+						<value type="int">0</value>
+					</binding>
+					<binding>
+						<command>nasal</command>
+						<script>b1b.radio_switch()</script>
+					</binding>
+				</mod-up>
             </key>
 
         <key n="109">
@@ -1283,5 +1296,4 @@ B-1B set file.
 	</failures>
         <dialog> <file>Aircraft/B-1B/Nasal/dialogs.nas</file> </dialog>
     </nasal>
-
 </PropertyList>

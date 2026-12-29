@@ -133,8 +133,8 @@
    <static_friction>  0.80 </static_friction>
    <dynamic_friction> 0.50 </dynamic_friction>
    <rolling_friction> 0.02 </rolling_friction>
-   <spring_coeff unit="LBS/FT">      47000.00 </spring_coeff>
-   <damping_coeff unit="LBS/FT/SEC"> 47700.00 </damping_coeff>
+   <spring_coeff unit="LBS/FT">      100000.00 </spring_coeff>
+   <damping_coeff unit="LBS/FT/SEC"> 20000.00 </damping_coeff>
    <max_steer unit="DEG"> 50.00 </max_steer>
    <brake_group>NONE</brake_group>
    <retractable>1</retractable>
@@ -142,30 +142,30 @@
 
   <contact type="BOGEY" name="LEFT_FWD">
    <location unit="IN">
-     <x> 1038.0 </x>
+     <x> 978.0 </x>
      <y> -87.0 </y>
      <z> -122.45 </z>
    </location>
    <static_friction>  0.80 </static_friction>
    <dynamic_friction> 0.50 </dynamic_friction>
    <rolling_friction> 0.02 </rolling_friction>
-   <spring_coeff unit="LBS/FT">      477000.00 </spring_coeff>
-   <damping_coeff unit="LBS/FT/SEC"> 95400.00 </damping_coeff>
+   <spring_coeff unit="LBS/FT">      100000.00 </spring_coeff>
+   <damping_coeff unit="LBS/FT/SEC"> 20000.00 </damping_coeff>
    <max_steer unit="DEG">0</max_steer>
    <brake_group>LEFT</brake_group>
    <retractable>1</retractable>
   </contact>
   <contact type="BOGEY" name="LEFT_REAR">
    <location unit="IN">
-     <x> 1038.0 </x>
+     <x> 1030.0 </x>
      <y> -87.0 </y>
-     <z> -122.45 </z>
+     <z> -127.45 </z>
    </location>
    <static_friction>  0.80 </static_friction>
    <dynamic_friction> 0.50 </dynamic_friction>
    <rolling_friction> 0.02 </rolling_friction>
-   <spring_coeff unit="LBS/FT">      477000.00 </spring_coeff>
-   <damping_coeff unit="LBS/FT/SEC"> 95400.00 </damping_coeff>
+   <spring_coeff unit="LBS/FT">      50000.00 </spring_coeff>
+   <damping_coeff unit="LBS/FT/SEC"> 10000.00 </damping_coeff>
    <max_steer unit="DEG">0</max_steer>
    <brake_group>LEFT</brake_group>
    <retractable>1</retractable>
@@ -173,30 +173,30 @@
 
   <contact type="BOGEY" name="RIGHT_FWD">
    <location unit="IN">
-     <x> 1038.0 </x>
+     <x> 978.0 </x>
      <y> 87.0 </y>
      <z> -122.45 </z>
    </location>
    <static_friction>  0.80 </static_friction>
    <dynamic_friction> 0.50 </dynamic_friction>
    <rolling_friction> 0.02 </rolling_friction>
-   <spring_coeff unit="LBS/FT">      477000.00 </spring_coeff>
-   <damping_coeff unit="LBS/FT/SEC"> 95400.00 </damping_coeff>
+   <spring_coeff unit="LBS/FT">      100000.00 </spring_coeff>
+   <damping_coeff unit="LBS/FT/SEC"> 20000.00 </damping_coeff>
    <max_steer unit="DEG">0</max_steer>
    <brake_group>RIGHT</brake_group>
    <retractable>1</retractable>
   </contact>
   <contact type="BOGEY" name="RIGHT_REAR">
    <location unit="IN">
-     <x> 1038.0 </x>
+     <x> 1030.0 </x>
      <y> 87.0 </y>
-     <z> -122.45 </z>
+     <z> -127.45 </z>
    </location>
    <static_friction>  0.80 </static_friction>
    <dynamic_friction> 0.50 </dynamic_friction>
    <rolling_friction> 0.02 </rolling_friction>
-   <spring_coeff unit="LBS/FT">      477000.00 </spring_coeff>
-   <damping_coeff unit="LBS/FT/SEC"> 95400.00 </damping_coeff>
+   <spring_coeff unit="LBS/FT">      50000.00 </spring_coeff>
+   <damping_coeff unit="LBS/FT/SEC"> 10000.00 </damping_coeff>
    <max_steer unit="DEG">0</max_steer>
    <brake_group>RIGHT</brake_group>
    <retractable>1</retractable>
