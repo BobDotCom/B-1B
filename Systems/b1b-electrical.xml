@@ -777,26 +777,26 @@
 
 	<!-- Radios -->
 
-		<switch name="/instrumentation/comm[0]/power-btn">
+		<switch name="/instrumentation/comm[0]/serviceable">
 			<default value="0"/>
-			<test logic="OR" value="230">	
+			<test logic="OR" value="1">	
 			    /systems/electrical/bus/ac-4/voltage gt 225
 			    /systems/electrical/bus/ess/voltage gt 225
 		      </test>
 		</switch>
 
-		<switch name="/instrumentation/comm[1]/power-btn">
+		<switch name="/instrumentation/comm[1]/serviceable">
 			<default value="0"/>
-			<test logic="AND" value="230">	
+			<test logic="AND" value="1">	
 			    /systems/electrical/bus/ac-3/voltage gt 225
 		      </test>
 		</switch>
 
 	<!-- HF radio is supplied by ac 1 -->
 
-		<switch name="/instrumentation/comm[2]/power-btn">
+		<switch name="/instrumentation/comm[2]/serviceable">
 			<default value="0"/>
-			<test logic="AND" value="230">	
+			<test logic="AND" value="1">	
 			    /systems/electrical/bus/ac-1/voltage gt 225
 		      </test>
 		</switch>
